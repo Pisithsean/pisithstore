@@ -1,0 +1,298 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="km" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PISITH STORE</title>
+    <link rel="icon" type="image/png" href="{% static 'logo.png' %}?v=2">
+    <script>
+        const savedTheme = localStorage.getItem('user_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+    <style>
+        :root, [data-theme="light"] {
+            --outer-bg: #f3f4f6; --app-bg: #ffffff; --card-bg: #ffffff;
+            --input-bg: #f9fafb; --text-main: #111827; --text-muted: #6b7280; --border-color: #e5e7eb;
+            --cat-bg: #f9fafb; --cat-active-bg: #111827; --cat-active-text: #ffffff;
+        }
+        [data-theme="dark-blue"] {
+            --outer-bg: #070d19; --app-bg: #0f172a; --card-bg: #1e293b;
+            --input-bg: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --border-color: #334155;
+            --cat-bg: #1e293b; --cat-active-bg: #2563eb; --cat-active-text: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--outer-bg); color: var(--text-main); transition: background 0.3s, color 0.3s; }
+        .app-container {
+            max-width: 600px; margin: auto; background: var(--app-bg); min-height: 100vh;
+            padding: 14px; display: flex; flex-direction: column; transition: background 0.3s;
+        }
+        .main-content { flex: 1; }
+
+        /* 1. Header */
+        .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; gap: 8px; }
+        .logo { font-size: 19px; font-weight: 800; color: var(--text-main); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .theme-btn {
+            background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-color);
+            width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 16px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .tg-header-btn {
+            background: #0088cc; color: #fff; text-decoration: none;
+            padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600;
+            display: flex; align-items: center; gap: 5px;
+        }
+
+        /* 2. Banner Slider */
+        .banner-wrapper {
+            position: relative; width: 100%; height: 165px; border-radius: 12px;
+            overflow: hidden; margin-bottom: 16px; background: linear-gradient(135deg, #1e293b, #334155);
+        }
+        .banner-track { display: flex; width: 100%; height: 100%; transition: transform 0.6s ease-in-out; }
+        .banner-slide { flex: 0 0 100%; width: 100%; height: 100%; }
+        .banner-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .banner-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: 0.3s; }
+        .dot.active { background: #ffffff; width: 18px; border-radius: 6px; }
+        .banner-placeholder { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 15px; }
+
+        /* 3. ប្រភេទទំនិញ */
+        .category-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 14px; scrollbar-width: none; }
+        .category-bar::-webkit-scrollbar { display: none; }
+        .cat-item {
+            flex: 0 0 auto; padding: 8px 14px; border-radius: 10px;
+            border: 1px solid var(--border-color); background: var(--cat-bg); color: var(--text-main);
+            text-decoration: none; font-size: 13px; font-weight: 600;
+        }
+        .cat-item.active { background: var(--cat-active-bg); color: var(--cat-active-text); border-color: var(--cat-active-bg); }
+
+        /* 4. ទំនិញ 2 ជួរឈរ */
+        .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .card {
+            position: relative; background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit;
+            display: flex; flex-direction: column;
+        }
+        .badge { position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: bold; color: #fff; }
+        .badge-stock { background: #10b981; }
+        .badge-preorder { background: #f59e0b; }
+        .card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #1e293b; }
+        .card-body { padding: 10px; }
+        .card-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-price { color: #38bdf8; font-weight: 700; font-size: 15px; }
+        [data-theme="light"] .card-price { color: #059669; }
+        .empty { text-align: center; color: var(--text-muted); padding: 40px 10px; font-size: 14px; }
+
+        /* 5. ផ្នែកវាយតម្លៃ (មានតែផ្កាយ និងមតិយោបល់) */
+        .reviews-section {
+            margin-top: 28px; padding: 18px; border-radius: 14px;
+            background: var(--card-bg); border: 1px solid var(--border-color);
+        }
+        .section-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+        .star-picker { display: flex; gap: 6px; margin-bottom: 12px; font-size: 28px; cursor: pointer; }
+        .star-picker span { color: #64748b; transition: 0.2s; }
+        .star-picker span.selected { color: #f59e0b; }
+
+        .form-input {
+            width: 100%; padding: 10px 12px; margin-bottom: 10px; border-radius: 8px;
+            border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-main);
+            font-family: inherit; font-size: 13px;
+        }
+        .submit-rev-btn {
+            width: 100%; background: #2563eb; color: #fff; border: none; padding: 10px;
+            border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;
+        }
+        .submit-rev-btn:hover { background: #1d4ed8; }
+
+        .review-slider { display: flex; gap: 10px; overflow-x: auto; margin-top: 16px; padding-bottom: 4px; scrollbar-width: none; }
+        .review-slider::-webkit-scrollbar { display: none; }
+        .review-mini-card {
+            flex: 0 0 220px; background: var(--input-bg); border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 12px;
+        }
+        .rev-stars { color: #f59e0b; font-size: 15px; margin-bottom: 6px; }
+        .rev-text { font-size: 13px; color: var(--text-main); line-height: 1.5; }
+
+        /* 6. Footer */
+        .footer {
+            margin-top: 32px; padding: 20px 10px 10px; border-top: 1px solid var(--border-color);
+            text-align: center; color: var(--text-muted); font-size: 13px;
+        }
+        .footer-brand { font-weight: 800; font-size: 15px; color: var(--text-main); margin-bottom: 6px; }
+        .footer-links { display: flex; justify-content: center; gap: 16px; margin: 10px 0; }
+        .footer-links a { color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 13px; }
+        [data-theme="light"] .footer-links a { color: #0088cc; }
+        .copyright { font-size: 11px; margin-top: 8px; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="main-content">
+            <!-- 1. Header -->
+            <header class="header">
+                <a href="{% url 'home' %}" class="logo">
+                    <img src="{% static 'logo.png' %}" alt="Logo" onerror="this.style.display='none'">
+                    PISITH STORE
+                </a>
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="theme-btn" onclick="toggleTheme()" title="ប្តូរពណ៌ផ្ទៃ">🌙</button>
+                    <a href="https://t.me/{{ telegram_username }}" target="_blank" class="tg-header-btn">
+                        ✈️ Telegram
+                    </a>
+                </div>
+            </header>
+
+            <!-- 2. Banner -->
+            <div class="banner-wrapper">
+                {% if banners %}
+                    <div class="banner-track" id="bannerTrack">
+                        {% for b in banners %}
+                        <div class="banner-slide">
+                            <img src="{{ b.image.url }}" alt="Banner {{ forloop.counter }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% if banners|length > 1 %}
+                    <div class="banner-dots" id="bannerDots">
+                        {% for b in banners %}
+                        <span class="dot {% if forloop.first %}active{% endif %}" onclick="goToSlide({{ forloop.counter0 }})"></span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="banner-placeholder">
+                        <h2>ស្វាគមន៍មកកាន់ PISITH STORE</h2>
+                        <p>ទំនិញមានគុណភាព និងតម្លៃសមរម្យ</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- 3. ប្រភេទទំនិញ -->
+            <div class="category-bar">
+                <a href="{% url 'home' %}" class="cat-item {% if not selected_category %}active{% endif %}">ទាំងអស់</a>
+                {% for cat in categories %}
+                    <a href="?category={{ cat.pk }}" class="cat-item {% if selected_category == cat.pk %}active{% endif %}">
+                        {{ cat.name }}
+                    </a>
+                {% endfor %}
+            </div>
+
+            <!-- 4. ទំនិញ 2 ជួរឈរ -->
+            {% if products %}
+            <div class="product-grid">
+                {% for product in products %}
+                <a href="{% url 'product_detail' product.pk %}" class="card">
+                    {% if product.status == 'in_stock' %}
+                        <span class="badge badge-stock">មានក្នុងស្តុក</span>
+                    {% else %}
+                        <span class="badge badge-preorder">Pre-Order</span>
+                    {% endif %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    <div class="card-body">
+                        <div class="card-title">{{ product.name }}</div>
+                        <div class="card-price">${{ product.price }}</div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty">
+                <p>មិនទាន់មានទំនិញនៅក្នុងផ្នែកនេះទេ។</p>
+            </div>
+            {% endif %}
+
+            <!-- 5. ផ្នែកវាយតម្លៃ (មានតែផ្កាយ និងមតិយោបល់) -->
+            <div class="reviews-section">
+                <div class="section-title">⭐ វាយតម្លៃ និងមតិយោបល់</div>
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="rating" id="ratingInput" value="5">
+                    <div class="star-picker" id="starPicker">
+                        <span class="selected" data-val="1">★</span>
+                        <span class="selected" data-val="2">★</span>
+                        <span class="selected" data-val="3">★</span>
+                        <span class="selected" data-val="4">★</span>
+                        <span class="selected" data-val="5">★</span>
+                    </div>
+                    <textarea name="comment" rows="2" class="form-input" placeholder="សរសេរមតិយោបល់របស់អ្នកនៅទីនេះ..." required></textarea>
+                    <button type="submit" class="submit-rev-btn">បញ្ជូន</button>
+                </form>
+
+                {% if latest_reviews %}
+                <div class="review-slider">
+                    {% for rev in latest_reviews %}
+                    <div class="review-mini-card">
+                        <div class="rev-stars">{% for i in "12345"|make_list %}{% if forloop.counter <= rev.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+                        <div class="rev-text">{{ rev.comment }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- 6. Footer -->
+        <footer class="footer">
+            <div class="footer-brand">🤖 PISITH STORE</div>
+            <p>សេវាកម្មរហ័ស ទំនុកចិត្តខ្ពស់ កម្ម៉ង់ងាយស្រួលតាម Telegram</p>
+            <div class="footer-links">
+                <a href="{% url 'home' %}">🏠 ទំព័រដើម</a>
+                <a href="https://t.me/{{ telegram_username }}" target="_blank">✈️ ឆាតសួរព័ត៌មាន</a>
+            </div>
+            <div class="copyright">© 2026 PISITH STORE. រក្សាសិទ្ធិគ្រប់យ៉ាង។</div>
+        </footer>
+    </div>
+
+    <script>
+        const stars = document.querySelectorAll('#starPicker span');
+        const ratingInput = document.getElementById('ratingInput');
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const val = parseInt(star.getAttribute('data-val'));
+                ratingInput.value = val;
+                stars.forEach(s => {
+                    s.classList.toggle('selected', parseInt(s.getAttribute('data-val')) <= val);
+                });
+            });
+        });
+
+        const btn = document.getElementById('themeToggleBtn');
+        function updateIcon(theme) {
+            btn.textContent = theme === 'dark-blue' ? '☀️' : '🌙';
+        }
+        updateIcon(document.documentElement.getAttribute('data-theme'));
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const next = current === 'dark-blue' ? 'light' : 'dark-blue';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('user_theme', next);
+            updateIcon(next);
+        }
+    </script>
+
+    {% if banners|length > 1 %}
+    <script>
+        const track = document.getElementById('bannerTrack');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = {{ banners|length }};
+        let currentIndex = 0;
+
+        function goToSlide(index) {
+            currentIndex = index;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+        }
+
+        setInterval(() => {
+            const nextIndex = (currentIndex + 1) % totalSlides;
+            goToSlide(nextIndex);
+        }, 3500);
+    </script>
+    {% endif %}
+</body>
+</html>

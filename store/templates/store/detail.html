@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="km" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - PISITH STORE</title>
+    <link rel="icon" type="image/png" href="{% static 'logo.png' %}?v=2">
+    <script>
+        const savedTheme = localStorage.getItem('user_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+    <style>
+        :root, [data-theme="light"] {
+            --outer-bg: #f3f4f6; --app-bg: #ffffff; --card-bg: #ffffff;
+            --text-main: #111827; --text-muted: #4b5563; --border-color: #e5e7eb;
+        }
+        [data-theme="dark-blue"] {
+            --outer-bg: #070d19; --app-bg: #0f172a; --card-bg: #1e293b;
+            --text-main: #f8fafc; --text-muted: #cbd5e1; --border-color: #334155;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--outer-bg); color: var(--text-main); transition: 0.3s; }
+        .app-container {
+            max-width: 600px; margin: auto; background: var(--app-bg); min-height: 100vh;
+            padding: 16px; display: flex; flex-direction: column; transition: 0.3s;
+        }
+        .main-content { flex: 1; }
+        
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .back-link { color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 15px; }
+        .theme-btn {
+            background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-color);
+            width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 16px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .container { background: var(--card-bg); padding: 18px; border-radius: 14px; border: 1px solid var(--border-color); }
+        .product-img { width: 100%; max-height: 400px; object-fit: contain; border-radius: 10px; background: #0f172a; }
+        [data-theme="light"] .product-img { background: #f3f4f6; }
+        
+        .thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 4px; }
+        .thumb-img {
+            width: 60px; height: 60px; object-fit: cover; border-radius: 8px;
+            cursor: pointer; border: 2px solid transparent; opacity: 0.7; transition: 0.2s; flex-shrink: 0;
+        }
+        .thumb-img.active, .thumb-img:hover { border-color: #38bdf8; opacity: 1; }
+
+        .status-badge { display: inline-block; margin-top: 16px; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; color: #fff; }
+        .status-stock { background: #10b981; }
+        .status-preorder { background: #f59e0b; }
+        h1 { margin: 10px 0 8px; font-size: 22px; }
+        .price { color: #38bdf8; font-size: 24px; font-weight: bold; margin: 8px 0; }
+        [data-theme="light"] .price { color: #059669; }
+        .desc { color: var(--text-muted); line-height: 1.6; white-space: pre-line; font-size: 14px; margin-top: 10px; }
+        .tg-btn {
+            display: block; text-align: center; background: #0088cc; color: white;
+            padding: 14px; text-decoration: none; border-radius: 10px;
+            font-size: 16px; font-weight: bold; margin-top: 22px;
+        }
+        .tg-btn:hover { background: #006699; }
+
+        /* Footer */
+        .footer {
+            margin-top: 32px; padding: 20px 10px 10px; border-top: 1px solid var(--border-color);
+            text-align: center; color: var(--text-muted); font-size: 13px;
+        }
+        .footer-brand { font-weight: 800; font-size: 15px; color: var(--text-main); margin-bottom: 6px; }
+        .footer-links { display: flex; justify-content: center; gap: 16px; margin: 10px 0; }
+        .footer-links a { color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 13px; }
+        [data-theme="light"] .footer-links a { color: #0088cc; }
+        .copyright { font-size: 11px; margin-top: 8px; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="main-content">
+            <div class="top-bar">
+                <a href="{% url 'home' %}" class="back-link">← ត្រឡប់ទៅទំព័រដើម</a>
+                <button id="themeToggleBtn" class="theme-btn" onclick="toggleTheme()" title="ប្តូរពណ៌ផ្ទៃ">🌙</button>
+            </div>
+            
+            <div class="container">
+                <img id="mainImage" src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+                
+                {% if product.images.all %}
+                <div class="thumbs">
+                    <img src="{{ product.image.url }}" class="thumb-img active" onclick="changeImage(this)">
+                    {% for extra in product.images.all %}
+                        <img src="{{ extra.image.url }}" class="thumb-img" onclick="changeImage(this)">
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div>
+                    {% if product.status == 'in_stock' %}
+                        <span class="status-badge status-stock">✅ មានក្នុងស្តុក</span>
+                    {% else %}
+                        <span class="status-badge status-preorder">⏳ Pre-Order</span>
+                    {% endif %}
+                </div>
+
+                <h1>{{ product.name }}</h1>
+                <p class="price">${{ product.price }}</p>
+                {% if product.description %}
+                <p class="desc">{{ product.description }}</p>
+                {% endif %}
+
+                <a href="{% url 'order_product' product.pk %}" target="_blank" class="tg-btn">
+                   ✈️ កម្ម៉ង់ទិញតាម Telegram
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-brand">🤖 PISITH STORE</div>
+            <p>សេវាកម្មរហ័ស ទំនុកចិត្តខ្ពស់ កម្ម៉ង់ងាយស្រួលតាម Telegram</p>
+            <div class="footer-links">
+                <a href="{% url 'home' %}">🏠 ទំព័រដើម</a>
+                <a href="https://t.me/{{ telegram_username }}" target="_blank">✈️ ឆាតសួរព័ត៌មាន</a>
+            </div>
+            <div class="copyright">© 2026 PISITH STORE. រក្សាសិទ្ធិគ្រប់យ៉ាង។</div>
+        </footer>
+    </div>
+
+    <script>
+        function changeImage(el) {
+            document.getElementById('mainImage').src = el.src;
+            document.querySelectorAll('.thumb-img').forEach(img => img.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        const btn = document.getElementById('themeToggleBtn');
+        function updateIcon(theme) {
+            btn.textContent = theme === 'dark-blue' ? '☀️' : '🌙';
+        }
+        updateIcon(document.documentElement.getAttribute('data-theme'));
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const next = current === 'dark-blue' ? 'light' : 'dark-blue';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('user_theme', next);
+            updateIcon(next);
+        }
+    </script>
+</body>
+</html>
