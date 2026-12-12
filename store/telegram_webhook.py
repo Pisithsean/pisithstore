@@ -95,9 +95,14 @@ def register_handlers(bot):
         )
         kb.add(InlineKeyboardButton("🔙 ត្រឡប់ទៅបញ្ជីទំនិញ", callback_data="plist_0"))
         try:
-            with product.image.open("rb") as f:
-                bot.send_photo(chat_id, f, caption=caption, reply_markup=kb, parse_mode="Markdown")
+            # Telegram can fetch the public HTTPS image URL directly. This avoids
+            # relying on a local /var/task/media path on Vercel.
+            bot.send_photo(
+                chat_id, product.image.url, caption=caption,
+                reply_markup=kb, parse_mode="Markdown"
+            )
         except Exception:
+            logger.exception("Could not send product image to Telegram")
             bot.send_message(chat_id, caption, reply_markup=kb, parse_mode="Markdown")
 
     def product_page(page=0):

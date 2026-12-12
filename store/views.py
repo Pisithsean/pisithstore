@@ -75,8 +75,8 @@ def order_product(request, pk):
     )
     try:
         bot = get_bot()
-        with open(product.image.path, 'rb') as photo:
-            bot.send_photo(settings.TELEGRAM_ADMIN_ID, photo, caption=caption, parse_mode='Markdown')
+        with product.image.open("rb") as photo:
+            bot.send_photo(settings.TELEGRAM_ADMIN_ID, photo, caption=caption, parse_mode="Markdown")
     except Exception as e:
         print("Telegram Bot Error:", e)
 

@@ -160,7 +160,7 @@ class Command(BaseCommand):
             )
             markup.add(InlineKeyboardButton("🔙 ត្រឡប់ទៅបញ្ជីទំនិញ", callback_data="plist_0"))
 
-            with open(product.image.path, 'rb') as photo:
+            with product.image.open("rb") as photo:
                 bot.send_photo(chat_id, photo, caption=caption, reply_markup=markup, parse_mode='Markdown')
 
         @bot.callback_query_handler(func=lambda call: call.data.startswith('manage_'))
