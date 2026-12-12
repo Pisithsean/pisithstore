@@ -1,36 +1,40 @@
-# PISITH STORE — Django
+# PISITH STORE — Django + Telegram Webhook
 
-## Local development
+## Local setup
 1. Python 3.11+ recommended.
-2. `python -m venv .venv` then activate it.
-3. `pip install -r requirements.txt`
+2. Create and activate a virtual environment.
+3. Install dependencies: `pip install -r requirements.txt`
 4. Copy `.env.example` to `.env` and fill in your own values.
-5. `python manage.py migrate`
-6. `python manage.py createsuperuser`
-7. `python manage.py runserver`
+5. Run `python manage.py migrate`
+6. Start locally: `python manage.py runserver`
 
-Telegram bot (run on a separate always-on worker/server):
-`python manage.py runbot`
-
-## Vercel deployment notes
-This repository includes a Vercel Python Function entry point (`api/index.py`) and `vercel.json`.
-
-In Vercel, import the GitHub repository and add these Environment Variables:
-- `DJANGO_SECRET_KEY`: a long random secret
+## Vercel environment variables
+Set these in Vercel Project → Settings → Environment Variables:
+- `DJANGO_SECRET_KEY`: long random secret
 - `DJANGO_DEBUG`: `False`
-- `DJANGO_ALLOWED_HOSTS`: `.vercel.app`
-- `CSRF_TRUSTED_ORIGINS`: your exact URL, e.g. `https://your-project.vercel.app`
-- `DATABASE_URL`: a managed PostgreSQL connection string (Neon or another provider)
-- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_ID`, `TELEGRAM_USERNAME`
+- `DJANGO_ALLOWED_HOSTS`: `.vercel.app,localhost,127.0.0.1`
+- `CSRF_TRUSTED_ORIGINS`: your exact site URL, e.g. `https://pisithstore.vercel.app`
+- `DATABASE_URL`: Neon PostgreSQL connection string
+- `TELEGRAM_BOT_TOKEN`: Telegram bot token (keep private)
+- `TELEGRAM_ADMIN_ID`: your numeric Telegram user ID
+- `TELEGRAM_USERNAME`: Telegram username without @ (optional)
+- `TELEGRAM_WEBHOOK_SECRET`: random secret string used to verify Telegram requests
+- `TELEGRAM_WEBHOOK_URL`: `https://YOUR-DOMAIN.vercel.app/telegram/webhook/`
 
-Run database migrations against the production database before using the site:
+Then deploy the project and run migrations against the production database:
 `python manage.py migrate`
 
-Important limitations:
-- Vercel Functions are not an always-on Django server. Do not run the Telegram polling bot on Vercel; host `python manage.py runbot` separately on an always-on worker.
-- Vercel's filesystem is ephemeral. SQLite data and uploaded product/banner images are not durable there. Use PostgreSQL for data and object storage (S3-compatible storage or Cloudinary) for uploads. The current project still uses local media storage, so image uploads need external storage configuration before production.
-- The original local SQLite database is intentionally excluded from Git. Migrate and import product data into PostgreSQL, and upload media to persistent storage.
-- Static assets are served through WhiteNoise/collected static files. Run `python manage.py collectstatic --noinput` as part of your deployment build if needed.
+## Register the webhook (one time)
+After deployment and after setting the variables above, run:
+`python manage.py set_telegram_webhook`
+
+The endpoint is:
+`POST https://YOUR-DOMAIN.vercel.app/telegram/webhook/`
+
+Do not run `python manage.py runbot` at the same time as the webhook. The webhook version uses the database model `TelegramBotState` for multi-step flows, so it does not rely on process memory.
+
+## Important media limitation
+The project currently uses Django local `FileSystemStorage` for product and banner images. Vercel's filesystem is ephemeral, so images uploaded through Telegram may disappear after a new deployment or function instance. Configure persistent object storage (for example Cloudinary or S3-compatible storage) before relying on product/banner image uploads in production. Database records and bot conversation state are stored in PostgreSQL.
 
 ## Security
-Never commit `.env`, bot tokens, database passwords, or `db.sqlite3`. If a Telegram token was ever committed or shared, revoke it with BotFather and create a new token.
+Never commit `.env`, bot tokens, database passwords, or `db.sqlite3`. The local `.env` file is intentionally not included in this ZIP. If a bot token was ever committed to a public repository, revoke it with BotFather and create a new one.

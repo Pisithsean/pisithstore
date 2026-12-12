@@ -65,3 +65,12 @@ class CustomerInterest(models.Model):
 
     def __str__(self):
         return f"{self.product_name} - {self.created_at}"
+
+class TelegramBotState(models.Model):
+    chat_id = models.BigIntegerField(unique=True)
+    state = models.CharField(max_length=50, blank=True, default="")
+    data = models.JSONField(default=dict, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Telegram State - {self.chat_id}"
