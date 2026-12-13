@@ -12,7 +12,8 @@
     </script>
     <style>
         :root, [data-theme="light"] {
-            --outer-bg: #f3f4f6; --app-bg: #ffffff; --card-bg: #ffffff;
+            --outer-bg: linear-gradient(291deg,rgba(84, 155, 255, 0.81) 0%, rgba(235, 235, 242, 1) 100%);
+             --app-bg: #ffffff; --card-bg: #ffffff;
             --text-main: #111827; --text-muted: #4b5563; --border-color: #e5e7eb;
         }
         [data-theme="dark-blue"] {
@@ -25,11 +26,23 @@
         .app-container {
             max-width: 600px; margin: auto; background: var(--app-bg); min-height: 100vh;
             padding: 16px; display: flex; flex-direction: column; transition: 0.3s;
+            padding-top: 0;
         }
         .main-content { flex: 1; }
         
-        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .back-link { color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 15px; }
+        .top-bar { display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 16px; 
+            position: sticky;
+            padding: 10px 0;
+            top: 0;
+            background-color: var(--app-bg);
+        }
+
+
+        .back-link { color: var(--text-main);
+             text-decoration: none; font-weight: 600; font-size: 15px; }
         .theme-btn {
             background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-color);
             width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 16px;

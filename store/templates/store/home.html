@@ -12,12 +12,17 @@
     </script>
     <style>
         :root, [data-theme="light"] {
-            --outer-bg: #f3f4f6; --app-bg: #ffffff; --card-bg: #ffffff;
+
+            --nav-bg: linear-gradient(291deg,rgba(153, 218, 255, 1) 0%, rgba(110, 137, 255, 1) 100%);
+            --outer-bg: linear-gradient(291deg,rgba(84, 155, 255, 0.81) 0%, rgba(235, 235, 242, 1) 100%);
+            --app-bg: #ffffff; --card-bg: #ffffff;
             --input-bg: #f9fafb; --text-main: #111827; --text-muted: #6b7280; --border-color: #e5e7eb;
             --cat-bg: #f9fafb; --cat-active-bg: #111827; --cat-active-text: #ffffff;
         }
         [data-theme="dark-blue"] {
-            --outer-bg: #070d19; --app-bg: #0f172a; --card-bg: #1e293b;
+            --nav-bg: linear-gradient(291deg,rgba(17, 158, 240, 1) 0%, rgba(6, 30, 102, 1) 100%);
+            --outer-bg: #070d19;
+             --app-bg: #0f172a; --card-bg: #1e293b;
             --input-bg: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --border-color: #334155;
             --cat-bg: #1e293b; --cat-active-bg: #2563eb; --cat-active-text: #ffffff;
         }
@@ -25,14 +30,41 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: system-ui, -apple-system, sans-serif; background: var(--outer-bg); color: var(--text-main); transition: background 0.3s, color 0.3s; }
         .app-container {
-            max-width: 600px; margin: auto; background: var(--app-bg); min-height: 100vh;
-            padding: 14px; display: flex; flex-direction: column; transition: background 0.3s;
+    
+            max-width: 600px; 
+            margin: auto;
+             background: var(--app-bg); 
+             min-height: 100vh;
+            padding: 14px; 
+            
+            display: flex;
+             flex-direction: column; 
+             transition: background 0.3s; 
+             padding-top: 0;
         }
-        .main-content { flex: 1; }
+    
+        .main-content {
+             flex: 1; 
+        }
 
         /* 1. Header */
-        .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; gap: 8px; }
-        .logo { font-size: 19px; font-weight: 800; color: var(--text-main); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .header {
+            
+             display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            padding-top: 5px;
+            padding: 12px;
+             gap: 8px; 
+             position: sticky; 
+              top: 0; 
+            z-index: 1000;
+        background: var(--nav-bg);
+        margin: 15px 0;
+    border-radius: 15px }
+        
+
+        .logo { font-size: 19px; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
         .logo img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
         .header-actions { display: flex; align-items: center; gap: 8px; }
         .theme-btn {
