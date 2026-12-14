@@ -70,6 +70,7 @@
         }
         .topheader p{
             color: white;
+            font-size: 12px;
         }
 
         /* 1. Header */
@@ -79,9 +80,6 @@
             align-items: center;
             padding: 12px;
             gap: 8px; 
-            position: sticky; 
-            top: 25px; 
-            z-index: 1000;
             background: var(--nav-bg);
             margin-bottom: 15px ;
             border-radius: 0px 0 15px 15px }
@@ -152,7 +150,7 @@
             border-radius: 15px;
             background: var(--nav-bg);
              z-index: 1000;
-            top: 2.19cm;
+            top: 25px;
             position: sticky;
             display: flex;
             gap: 8px;
@@ -162,7 +160,9 @@
             scrollbar-width: none; 
             border: 1px solid var(--app-bg);
             }
-        .category-bar::-webkit-scrollbar { display: none; }
+        .category-bar::-webkit-scrollbar { display: none; 
+            
+        }
         .cat-item {
             flex: 0 0 auto; padding: 8px 14px; border-radius: 10px;
             border: 1px solid var(--border-color); background: var(--cat-bg); color: var(--text-main);
