@@ -24,19 +24,39 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: system-ui, -apple-system, sans-serif; background: var(--outer-bg); color: var(--text-main); transition: 0.3s; }
         .app-container {
-            max-width: 600px; margin: auto; background: var(--app-bg); min-height: 100vh;
-            padding: 16px; display: flex; flex-direction: column; transition: 0.3s;
+            max-width: 1080px; 
+            margin: auto; 
+            background: var(--app-bg);
+             min-height: 100vh;
+            padding: 16px;
+             display: flex;
+              flex-direction: column;
+               transition: 0.3s;
             padding-top: 0;
         }
         .main-content { flex: 1; }
         
+         .topheader{
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 25px;
+            background: linear-gradient(291deg,rgba(14, 128, 194, 1) 0%, rgba(22, 199, 196, 1) 100%);
+        }
+        .topheader p{
+            color: white;
+        }
+
         .top-bar { display: flex; 
             justify-content: space-between; 
             align-items: center; 
             margin-bottom: 16px; 
             position: sticky;
             padding: 10px 0;
-            top: 0;
+            top: 25px;
             background-color: var(--app-bg);
         }
 
@@ -89,6 +109,10 @@
 <body>
     <div class="app-container">
         <div class="main-content">
+
+            <div class="topheader">
+                <p>គ្រប់ទំនិញទាំងអស់ដឹកជញ្ជូនដោយឥតគិតថ្ងៃ</p>
+            </div>
             <div class="top-bar">
                 <a href="{% url 'home' %}" class="back-link">← ត្រឡប់ទៅទំព័រដើម</a>
                 <button id="themeToggleBtn" class="theme-btn" onclick="toggleTheme()" title="ប្តូរពណ៌ផ្ទៃ">🌙</button>

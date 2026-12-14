@@ -22,50 +22,85 @@
         [data-theme="dark-blue"] {
             --nav-bg: linear-gradient(291deg,rgba(17, 158, 240, 1) 0%, rgba(6, 30, 102, 1) 100%);
             --outer-bg: #070d19;
-             --app-bg: #0f172a; --card-bg: #1e293b;
-            --input-bg: #0f172a; --text-main: #f8fafc; --text-muted: #94a3b8; --border-color: #334155;
-            --cat-bg: #1e293b; --cat-active-bg: #2563eb; --cat-active-text: #ffffff;
+             --app-bg: #0f172a;
+              --card-bg: #1e293b;
+            --input-bg: #0f172a;
+             --text-main: #f8fafc; 
+             --text-muted: #94a3b8; 
+             --border-color: #334155;
+            --cat-bg: #1e293b;
+             --cat-active-bg: #2563eb; 
+             --cat-active-text: #ffffff;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: var(--outer-bg); color: var(--text-main); transition: background 0.3s, color 0.3s; }
+        * {
+             box-sizing: border-box;
+             margin: 0; padding: 0;
+             }
+        body {
+             font-family: system-ui, -apple-system, sans-serif;
+              background: var(--outer-bg); 
+              color: var(--text-main); transition: 
+              background 0.3s, color 0.3s;
+             }
         .app-container {
-    
-            max-width: 600px; 
+            max-width: 1080px; 
             margin: auto;
-             background: var(--app-bg); 
-             min-height: 100vh;
+            background: var(--app-bg); 
+            min-height: 100vh;
             padding: 14px; 
-            
             display: flex;
-             flex-direction: column; 
-             transition: background 0.3s; 
-             padding-top: 0;
+            flex-direction: column; 
+            transition: background 0.3s; 
+            padding-top: 0;
         }
     
         .main-content {
              flex: 1; 
         }
+        .topheader{
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 25px;
+            background: linear-gradient(291deg,rgba(14, 128, 194, 1) 0%, rgba(22, 199, 196, 1) 100%);
+        }
+        .topheader p{
+            color: white;
+        }
 
         /* 1. Header */
         .header {
-            
-             display: flex; 
+            display: flex; 
             justify-content: space-between; 
             align-items: center;
-            padding-top: 5px;
             padding: 12px;
-             gap: 8px; 
-             position: sticky; 
-              top: 0; 
+            gap: 8px; 
+            position: sticky; 
+            top: 25px; 
             z-index: 1000;
-        background: var(--nav-bg);
-        margin: 15px 0;
-    border-radius: 15px }
+            background: var(--nav-bg);
+            margin-bottom: 15px ;
+            border-radius: 0px 0 15px 15px }
         
 
-        .logo { font-size: 19px; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-        .logo img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+        .logo {
+             font-size: 19px; 
+             font-weight: 800;
+             color: #fff;
+             text-decoration: none; 
+             display: flex;
+             align-items: center;
+             gap: 8px; }
+        .logo img {
+            width: 32px; 
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+             }
         .header-actions { display: flex; align-items: center; gap: 8px; }
         .theme-btn {
             background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-color);
@@ -80,19 +115,53 @@
 
         /* 2. Banner Slider */
         .banner-wrapper {
-            position: relative; width: 100%; height: 165px; border-radius: 12px;
-            overflow: hidden; margin-bottom: 16px; background: linear-gradient(135deg, #1e293b, #334155);
+           
+            position: relative;
+            width: 100%;
+            height: 250px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #1e293b, #334155);
         }
-        .banner-track { display: flex; width: 100%; height: 100%; transition: transform 0.6s ease-in-out; }
-        .banner-slide { flex: 0 0 100%; width: 100%; height: 100%; }
-        .banner-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .banner-track { 
+            display: flex; 
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease-in-out ;
+           
+            
+            }
+        .banner-slide { flex: 0 0 100%; 
+            width: 100%;
+             height: 100%; }
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            display: block; 
+            object-position: center;
+        }
         .banner-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
         .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: 0.3s; }
         .dot.active { background: #ffffff; width: 18px; border-radius: 6px; }
         .banner-placeholder { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 15px; }
 
         /* 3. ប្រភេទទំនិញ */
-        .category-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 14px; scrollbar-width: none; }
+        .category-bar {
+            border-radius: 15px;
+            background: var(--nav-bg);
+             z-index: 1000;
+            top: 2.2cm;
+            position: sticky;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 5px; 
+            margin-bottom: 14px; 
+            scrollbar-width: none; 
+            border: 1px solid var(--app-bg);
+            }
         .category-bar::-webkit-scrollbar { display: none; }
         .cat-item {
             flex: 0 0 auto; padding: 8px 14px; border-radius: 10px;
@@ -102,10 +171,19 @@
         .cat-item.active { background: var(--cat-active-bg); color: var(--cat-active-text); border-color: var(--cat-active-bg); }
 
         /* 4. ទំនិញ 2 ជួរឈរ */
-        .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .product-grid { 
+            display: grid;
+          
+             grid-template-columns: repeat(3, 1fr); 
+             gap: 12px; }
         .card {
-            position: relative; background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit;
+            position: relative;
+             background: var(--card-bg); 
+             border: 1px solid var(--border-color);
+            border-radius: 12px; 
+            overflow: hidden; 
+            text-decoration: none;
+             color: inherit;
             display: flex; flex-direction: column;
         }
         .badge { position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: bold; color: #fff; }
@@ -158,11 +236,33 @@
         .footer-links a { color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 13px; }
         [data-theme="light"] .footer-links a { color: #0088cc; }
         .copyright { font-size: 11px; margin-top: 8px; opacity: 0.8; }
+
+
+        @media (max-width: 670px) {
+            .product-grid { 
+                     display: grid;
+                    grid-template-columns: repeat(2, 1fr); 
+                     gap: 12px; }
+
+             .banner-wrapper {
+           
+            position: relative;
+            width: 100%;
+            height: 165px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+        }
+        }
     </style>
 </head>
 <body>
     <div class="app-container">
         <div class="main-content">
+            <div class="topheader">
+                <p>គ្រប់ទំនិញទាំងអស់ដឹកជញ្ជូនដោយឥតគិតថ្ងៃ</p>
+            </div>
             <!-- 1. Header -->
             <header class="header">
                 <a href="{% url 'home' %}" class="logo">
